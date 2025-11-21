@@ -4,7 +4,7 @@ public class H3_main {
     public static void main(String[] args) {
         int[][] einheiten = new int[2][15];
 
-        // erste Zeile: Werte in Cent
+
         einheiten[0][0] = 50000;
         einheiten[0][1] = 20000;
         einheiten[0][2] = 10000;
@@ -21,24 +21,24 @@ public class H3_main {
         einheiten[0][13] = 2;
         einheiten[0][14] = 1;
 
-        // zweite Zeile ist automatisch mit 0 initialisiert
 
-        // Beispielwert – bei der Korrektur bekommt input andere Werte
+
+
         int input = 6279;
 
         int rest = input;
 
-        // greedy: immer so viele große Scheine/Münzen wie möglich nehmen
+
         for (int i = 0; i < einheiten[0].length; i++) {
             int wert = einheiten[0][i];
 
-            int anzahl = rest / wert;        // wie viele passen noch?
-            einheiten[1][i] = anzahl;       // in zweite Zeile eintragen
-            rest = rest - anzahl * wert;    // Restbetrag aktualisieren
+            int anzahl = rest / wert;
+            einheiten[1][i] = anzahl;
+            rest = rest - anzahl * wert;
         }
 
-        // optional: zum Kontrollieren ausgeben
-        System.out.println("Betrag (Cent): " + input);
+
+        System.out.println("Betrag Cent: " + input);
         System.out.println("Wert  |  Anzahl");
         for (int i = 0; i < einheiten[0].length; i++) {
             System.out.println(einheiten[0][i] + "  |  " + einheiten[1][i]);
